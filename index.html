@@ -5,17 +5,20 @@
   <meta charset="utf-8">
   <title>Alerta Restinga — monitoramento climático (ODS 13)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b6b4f">
+  <meta name="theme-color" content="#0a2a6b">
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
-      --bg: #f4f6f3;
+      --bg: #eef3fb;
       --card: #fff;
-      --tx: #17211b;
-      --mut: #56625a;
-      --bd: #dde2da;
-      --ac: #0b6b4f;
+      --tx: #0b1b33;
+      --mut: #52627e;
+      --bd: #d9e3f2;
+      --ac: #1d5fe0;
       --acx: #fff;
+      --soft: #e7f0ff;
+      --navy: #0a2a6b;
+      --sh: 0 1px 2px rgba(10, 42, 107, .06), 0 8px 24px -8px rgba(10, 42, 107, .14);
       --n1: #7a5c00;
       --n1b: #fff3c4;
       --n2: #9a4400;
@@ -26,13 +29,16 @@
 
     @media (prefers-color-scheme:dark) {
       :root {
-        --bg: #101612;
-        --card: #19211c;
-        --tx: #eef3ee;
-        --mut: #a3afa6;
-        --bd: #2a342d;
-        --ac: #4fd1a1;
-        --acx: #08150f;
+        --bg: #070f1f;
+        --card: #0e1a31;
+        --tx: #e8f0fc;
+        --mut: #93a6c4;
+        --bd: #1d2e4c;
+        --ac: #6aa6ff;
+        --acx: #06142b;
+        --soft: #132544;
+        --navy: #0a2a6b;
+        --sh: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -10px rgba(0, 0, 0, .6);
         --n1: #f2cf5b;
         --n1b: #34290a;
         --n2: #ffb070;
@@ -50,46 +56,79 @@
       margin: 0;
       background: var(--bg);
       color: var(--tx);
-      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom)
+      font: 16px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 0 0 env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased
     }
 
     body.big {
       font-size: 19px
     }
 
-    header {
-      background: #0b3d2e;
-      color: #fff;
-      padding: 14px 16px
+    :focus-visible {
+      outline: 3px solid var(--ac);
+      outline-offset: 2px
     }
 
-    header div {
+    header {
+      color: #fff;
+      padding: calc(env(safe-area-inset-top) + 18px) 16px 56px;
+      background:
+        radial-gradient(900px 300px at 85% -40%, rgba(120, 180, 255, .55), transparent 70%),
+        linear-gradient(135deg, #071c4d 0%, #0a2a6b 45%, #1d5fe0 130%);
+      border-radius: 0 0 28px 28px
+    }
+
+    header .hd {
       max-width: 960px;
       margin: auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between
     }
 
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .28);
+      backdrop-filter: blur(6px)
+    }
+
     h1 {
       margin: 0;
-      font-size: 1.35rem
+      font-size: 1.4rem;
+      line-height: 1.15;
+      letter-spacing: -.02em
     }
 
     header small {
-      opacity: .85;
-      display: block
+      display: block;
+      margin-top: 2px;
+      font-size: .82rem;
+      font-weight: 400;
+      opacity: .8;
+      letter-spacing: 0
     }
 
     main {
       max-width: 960px;
-      margin: auto;
-      padding: 14px;
+      margin: -34px auto 0;
+      padding: 0 14px 14px;
       display: grid;
-      gap: 14px;
+      gap: 16px;
       grid-template-columns: 1fr
     }
 
@@ -109,10 +148,20 @@
       border: 1px solid var(--ac);
       background: var(--ac);
       color: var(--acx);
-      padding: 8px 13px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
       cursor: pointer;
-      font-weight: 600
+      font-weight: 600;
+      transition: filter .15s, background .15s
+    }
+
+    button:hover {
+      filter: brightness(1.08)
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default
     }
 
     button.g {
@@ -120,34 +169,49 @@
       color: var(--ac)
     }
 
+    button.g:hover {
+      background: var(--soft);
+      filter: none
+    }
+
     header button {
       background: rgba(255, 255, 255, .14);
-      border-color: rgba(255, 255, 255, .4);
-      color: #fff
+      border-color: rgba(255, 255, 255, .35);
+      color: #fff;
+      backdrop-filter: blur(6px)
+    }
+
+    header button:hover {
+      background: rgba(255, 255, 255, .24)
     }
 
     input,
     select {
-      padding: 8px 10px;
+      padding: 8px 12px;
       border: 1px solid var(--bd);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--card);
       color: var(--tx);
       max-width: 100%
     }
 
+    input[type=checkbox] {
+      accent-color: var(--ac)
+    }
+
     .box {
       background: var(--card);
       border: 1px solid var(--bd);
-      border-radius: 12px;
-      padding: 14px
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--sh)
     }
 
     .bar {
       grid-column: 1/-1;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between
     }
@@ -162,36 +226,36 @@
     }
 
     .warn {
-      border-color: var(--n2);
       color: var(--n2)
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--bd);
-      border-left: 8px solid;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px
+      border-left: 6px solid;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--sh)
     }
 
     .n1 {
-      border-left-color: var(--n1)
+      border-left-color: #e0a800
     }
 
     .n2 {
-      border-left-color: var(--n2)
+      border-left-color: #f07a1a
     }
 
     .n3 {
-      border-left-color: var(--n3)
+      border-left-color: #d6242b
     }
 
     .tag {
       display: inline-block;
       font-size: .78rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 11px;
       border-radius: 99px
     }
 
@@ -211,8 +275,9 @@
     }
 
     .card h2 {
-      margin: .5rem 0 .2rem;
-      font-size: 1.15rem
+      margin: .55rem 0 .15rem;
+      font-size: 1.25rem;
+      letter-spacing: -.01em
     }
 
     .when {
@@ -232,15 +297,17 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-top: 8px
+      margin-top: 10px
     }
 
     .empty {
       text-align: center;
-      padding: 26px 12px;
+      padding: 30px 14px;
       border: 1px dashed var(--bd);
-      border-radius: 12px;
-      color: var(--mut)
+      border-radius: 20px;
+      background: var(--card);
+      color: var(--mut);
+      margin-bottom: 14px
     }
 
     .sos {
@@ -252,30 +319,38 @@
     .sos a {
       display: block;
       text-align: center;
-      padding: 10px 4px;
+      padding: 12px 4px;
+      background: var(--soft);
       border: 1px solid var(--bd);
-      border-radius: 10px;
+      border-radius: 14px;
       text-decoration: none;
       color: var(--tx);
-      font-size: .8rem
+      font-size: .8rem;
+      transition: border-color .15s
+    }
+
+    .sos a:hover {
+      border-color: var(--ac)
     }
 
     .sos a b {
       display: block;
-      font-size: 1.5rem;
-      color: var(--n3)
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: var(--ac)
     }
 
     h3 {
-      margin: .1rem 0 .5rem;
-      font-size: 1rem
+      margin: .1rem 0 .6rem;
+      font-size: 1.02rem;
+      letter-spacing: -.01em
     }
 
     label.ck {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: flex-start;
-      margin: 4px 0;
+      margin: 6px 0;
       font-size: .92rem
     }
 
@@ -296,7 +371,7 @@
     footer {
       max-width: 960px;
       margin: auto;
-      padding: 0 14px 20px;
+      padding: 6px 16px 26px;
       color: var(--mut);
       font-size: .8rem
     }
@@ -306,12 +381,12 @@
       overflow: auto;
       display: grid;
       gap: 8px;
-      margin: 8px 0
+      margin: 10px 0
     }
 
     .b {
-      padding: 9px 12px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      border-radius: 18px;
       white-space: pre-wrap;
       font-size: .93rem;
       max-width: 92%
@@ -320,12 +395,14 @@
     .b.u {
       background: var(--ac);
       color: var(--acx);
-      justify-self: end
+      justify-self: end;
+      border-bottom-right-radius: 6px
     }
 
     .b.a {
-      background: var(--bd);
-      justify-self: start
+      background: var(--soft);
+      justify-self: start;
+      border-bottom-left-radius: 6px
     }
 
     .chips {
@@ -336,13 +413,14 @@
 
     .chips button {
       font-size: .8rem;
-      padding: 5px 10px
+      padding: 5px 12px;
+      border-color: var(--bd)
     }
 
     .lvl {
-      background: var(--bg);
-      border-radius: 8px;
-      padding: 8px 10px;
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 10px 12px;
       font-size: .92rem
     }
 
@@ -355,8 +433,8 @@
 
     #toasts {
       position: fixed;
-      right: 10px;
-      top: 10px;
+      right: 12px;
+      top: calc(env(safe-area-inset-top) + 12px);
       display: grid;
       gap: 8px;
       max-width: 340px;
@@ -364,22 +442,26 @@
     }
 
     .toast {
-      background: var(--n3);
+      background: var(--navy);
       color: #fff;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
       font-size: .9rem;
-      box-shadow: 0 4px 14px #0005
+      box-shadow: 0 10px 30px -8px rgba(7, 28, 77, .6)
     }
+
   </style>
 </head>
 
 <body>
   <div id="toasts" role="status" aria-live="polite"></div>
   <header>
-    <div>
-      <h1>🌧️ Alerta Restinga <small>Monitoramento climático preventivo · ODS 13 da ONU</small></h1>
-      <span><button id="bn">🔔 Ativar notificações</button> <button id="bf" title="Aumentar letra">A+</button> <button
+    <div class="hd">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🌧️</span>
+        <h1>Alerta Restinga <small>Monitoramento climático preventivo · ODS 13 da ONU</small></h1>
+      </div>
+      <span class="row" style="margin:0"><button id="bn">🔔 Ativar notificações</button> <button id="bf" title="Aumentar letra">A+</button> <button
           id="bi" hidden>📲 Instalar</button></span>
     </div>
   </header>
